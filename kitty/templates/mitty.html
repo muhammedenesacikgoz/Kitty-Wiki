@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .cat-card:hover {
+            transform:scale(1.05);
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .iconette:hover {
+            transform:scale(1.05);
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .iconette {
+            transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+        }
+        .cat-card {
+            transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+        }
+    </style>
+    <meta charset="UTF-8">
+    <title>Kitty-Wiki</title>
+    <link rel="icon" type="image/jpeg" href="/media/icon.jpg">
+</head>
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 20px;">
+    <img class="iconette"src="/media/icon.jpg" style="width:70px; height:70px; border-radius:50%;">
+    
+    <h1 style="margin: 0; font-family: 'Arial', sans-serif; font-size: 3rem; color: #2c3e50;">Kitty-Wiki</h1>
+</div>
+
+<hr style="width: 80%; margin: 30px auto; border: 1px solid #ddd;">
+
+
+<div class="gallery" style="display: flex; flex-wrap: wrap;gap: 20px; justify-content: center;">
+    {% for cat in cats %}
+    <div class="cat-card" style="border: 3px solid #333; border-radius: 25px;background-image: linear-gradient(to bottom, rgb(228, 223, 223), rgb(129, 122, 114)); padding: 20px; width: 400px; height:600; background-color: #f9f9f9; text-align: center;">
+        {% if cat.cat_picture %}
+            <img src="{{ cat.cat_picture.url }}" alt="{{ cat.cat_name }}" style="width: 100%; border-radius: 10px; height: 300px; object-fit: cover;">
+        {% endif %}
+        
+        <h2 style="color: #2c3e50;">{{ cat.cat_name }}</h2>
+        <p style="font-style: italic; color: #555;font-size: 1.25rem;">{{ cat.cat_bio }}</p>
+    </div>
+    {% endfor %}
+</div>
